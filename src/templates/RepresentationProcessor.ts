@@ -1,5 +1,5 @@
 import { InjectionCodec } from "./InjectionCodec";
-import { LiquidProcessor } from "./LiquidProcessor";
+import { LiquidProcessor, LiquidOptions } from "./LiquidProcessor";
 import { RepresentationSelectionEnum, RepresentationSelection } from "../types/types"
 import {
     ResolverPath,
@@ -10,9 +10,14 @@ import {
 } from '@cmts-dev/carmentis-sdk-core';
 
 export class RepresentationProcessor {
-    static async toMarkdown(rootObject: Record<any, any>, representations: Map<string, Representation>, selection: RepresentationSelection) {
+    static async toMarkdown(
+        rootObject: Record<any, any>,
+        representations: Map<string, Representation>,
+        selection: RepresentationSelection,
+        liquidOptions?: LiquidOptions,
+    ) {
         const codec = new InjectionCodec;
-        const liquidProcessor = new LiquidProcessor(codec);
+        const liquidProcessor = new LiquidProcessor(codec, liquidOptions);
         const markdownList: string[] = [];
         let isFirst = true;
 
