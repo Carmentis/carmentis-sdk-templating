@@ -14,10 +14,8 @@ export class RepresentationProcessor {
         rootObject: Record<any, any>,
         representations: Map<string, Representation>,
         selection: RepresentationSelection,
-        liquidOptions?: LiquidOptions,
     ) {
         const codec = new InjectionCodec;
-        const liquidProcessor = new LiquidProcessor(codec, liquidOptions);
         const markdownList: string[] = [];
         let isFirst = true;
 
@@ -43,6 +41,7 @@ export class RepresentationProcessor {
                 resolverPath.join(representation.relativePath);
             }
             const object = resolverPath.applyToData(rootObject);
+            const liquidProcessor = new LiquidProcessor(codec, representation.options);
             const markdown = await liquidProcessor.render(representation.template, object);
             markdownList.push(markdown);
             isFirst = false;
